@@ -1,0 +1,17 @@
+### A community water-supply status report.
+class: WaterReport
+table: water_report
+fields:
+  ### Name of the locality or neighborhood (required).
+  locality: String
+  ### Optional nearby landmark.
+  landmark: String?
+  ### Water status: Available, No Water, Low Pressure, Dirty Water, or Leakage.
+  status: String
+  ### Optional short description of the issue.
+  description: String?
+  ### UTC timestamp when the report was submitted.
+  createdAt: DateTime
+indexes:
+  water_report_created_at_idx:
+    fields: createdAt

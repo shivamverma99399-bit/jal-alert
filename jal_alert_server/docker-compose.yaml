@@ -1,0 +1,30 @@
+services:
+  # Development services
+  postgres:
+    image: ghcr.io/serverpod/postgres:16
+    ports:
+      - "8090:5432"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_DB: jal_alert
+      POSTGRES_PASSWORD: "B-aLdUeoiU3rlW126_PwTjBpvvZp8bTf"
+    volumes:
+      - jal_alert_data:/var/lib/postgresql/data
+
+
+  # Test services
+  postgres_test:
+    image: ghcr.io/serverpod/postgres:16
+    ports:
+      - "9090:5432"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_DB: jal_alert_test
+      POSTGRES_PASSWORD: "5zSa-5KELyeOH0LAS4iy_isxfs1TH8AH"
+    volumes:
+      - jal_alert_test_data:/var/lib/postgresql/data
+
+
+volumes:
+  jal_alert_data:
+  jal_alert_test_data:
